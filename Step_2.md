@@ -27,7 +27,7 @@ The second issue is the article format as around **~2800** article titles contai
 The **`text`** feature suffered similar problems, especially with hyperlinks that were present inside the text rather than all over the column. They are however ignored by the sentence vectorization so it is not that much of a problem.  
 As for any flags that lie in this feature, the most important is the article source. All articles originating from *Reuters* for instance have a format that pollites actual information. Since it constitutes bias in the model training, it is removed from the row entirely. Artifacts from this source may still exist. Other sources include blogs, posts and isolated outlets that are tricky to identify, but fortunately represent a small part of the dataset, **~6%**.
 
-The **`subject`** column is very consistant, on par with the **`index`** column, in that so it has no formatting issues and consists of **8 categories**. Since these are **`str`**, they are each assigned a number, much like as a dictionary key in order to be analyzed by the model.
+The **`subject`** column is very consistant, on par with the **`index`** column, in that so it has no formatting issues and consists of **8 categories**. Since these are **`str`**, they are encoded with **OneHotEncoder** to be cast into integers, which effectively separates each category and keeps the count, therefore it loses no information.
 
 The **`class`** column also appears well-formatted. It consists of binary values, *Real* or *Fake* stored as **`str`**. Since the goal here is to identify fake article, the *Fake* label is replaced by 1 and the *Real* label by 0. The dataset is pretty balanced with **~53% real news** and **~47% fake news**.
 
@@ -65,3 +65,16 @@ Although the dataset does not show a significant imbalance (cf. 53% vs 47%), it 
  - and **CNN**, which condenses the majority to a minimal consistent subset.
 
 The **Tomek Links**, although the least impactful, do not require a lot of computation and are therefore the applied imbalance correction for the baseline model.
+
+## Model selection and metrics
+
+The current baseline model is a **`DummyClassifier`** as the worst possible options. Since it guesses randomly, its accuracy score matches the distribution, about **53%** correct.
+
+Other classifiers will be tested in step 3, mainly:
+ - **`LogisticRegression`**
+ - **`LinearSVC`**
+ - **`MultinomialNB`**
+ - **`RandomForestClassifier`**
+ - **`SGDClassifier`**  
+
+The main metric will be the **F1-score** as well as the **Precision**, because they respectively measure the relevant information and the true positives, i.e. the actual frauds, which is the goal of the model. In a way, the accuracy is still an acceptable metric since the dataset is not too imbalanced. It is important to keep in mind however that the accuracy should always be above the dummy performance, which the class distribution or about 53%.
