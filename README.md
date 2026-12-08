@@ -68,3 +68,7 @@
 - Responsibilities: **All tasks will be shared**
 - Week 1 feasibility check: **Dataset exploration**
 - Open questions: **The model may be eventually tested on real data for actual use**
+
+# Lab works
+
+We each worked individually on every lab.
